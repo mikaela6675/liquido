@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Copos contínuos</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#1f2430;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  display:flex;
+  gap:60px;
+}
+
+/* COPO */
+.glass{
+  width:110px;
+  height:220px;
+  border:4px solid rgba(180,200,255,0.4);
+  border-top:none;
+  border-radius:0 0 25px 25px;
+  position:relative;
+  overflow:hidden;
+  background:rgba(255,255,255,0.05);
+}
+
+/* REFLEXO */
+.glass::after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:140px;
+  left:20px;
+  top:40px;
+  background:rgba(255,255,255,0.2);
+}
+
+/* LÍQUIDO */
+.liquid{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  border-radius:10px 10px 20px 20px;
+}
+
+/* AZUL (ENCHENDO CONTÍNUO) */
+.blue{
+  background:#00d4ff;
+  box-shadow:0 0 20px #00d4ff;
+  animation: subir 2.5s linear infinite;
+}
+
+/* AMARELO (ESVAZIANDO CONTÍNUO) */
+.yellow{
+  background:#ffe066;
+  box-shadow:0 0 20px #ffe066;
+  animation: descer 2.5s linear infinite;
+}
+
+/* ANIMAÇÕES SEM PAUSA */
+@keyframes subir{
+  0%   { height:10px; }
+  50%  { height:210px; }
+  100% { height:10px; }
+}
+
+@keyframes descer{
+  0%   { height:210px; }
+  50%  { height:10px; }
+  100% { height:210px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="glass">
+    <div class="liquid blue"></div>
+  </div>
+
+  <div class="glass">
+    <div class="liquid yellow"></div>
+  </div>
+</div>
+
+</body>
+</html>
